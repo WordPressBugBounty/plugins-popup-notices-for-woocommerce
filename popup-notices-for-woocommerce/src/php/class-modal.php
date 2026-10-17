@@ -2,7 +2,7 @@
 /**
  * Pop-up Notices for WooCommerce (TTT) - Modal
  *
- * @version 1.5.1
+ * @version 1.5.6
  * @since   1.0.0
  * @author  WPFactory
  */
@@ -19,12 +19,12 @@ if ( ! class_exists( 'WPFactory\PNWC\Modal' ) ) {
 
 		/**
 		 * Initializes
-		 * @version 1.0.0
+		 *
+		 * @version 1.5.6
 		 * @since   1.0.0
 		 */
 		public function init() {
 			add_action( 'wp_footer', array( $this, 'add_modal_html' ) );
-			add_action( 'wp_footer', array( $this, 'add_audio_html' ) );
 			add_action( 'wp_enqueue_scripts', array( $this, 'add_modal_scripts' ) );
 			add_filter( 'ttt_pnwc_modal_template', array( $this, 'handle_outside_click' ), 20 );
 			//add_filter( 'ttt_pnwc_modal_template', array( $this, 'replace_template_variables' ) );
@@ -52,25 +52,9 @@ if ( ! class_exists( 'WPFactory\PNWC\Modal' ) ) {
 		}
 
 		/**
-		 * add_audio_html.
-		 *
-		 * @version 1.4.4
-		 * @since   1.0.0
-		 *
-		 * @return void
-		 */
-		public function add_audio_html() {
-			if ( 'yes' !== get_option( 'ttt_pnwc_opt_audio_enable', 'no' ) ) {
-				return;
-			}
-			$plugin = \WPFactory\PNWC\Core::instance();
-			echo '<iframe src="' . $plugin->get_plugin_url() . 'assets/audio/silence.mp3' . '" allow="autoplay" id="ttt-pnwc-audio" style="display:none"></iframe>';
-		}
-
-		/**
 		 * Adds modal scripts
 		 *
-		 * @version 1.5.1
+		 * @version 1.5.5
 		 * @since   1.0.0
 		 */
 		public function add_modal_scripts() {
@@ -78,7 +62,7 @@ if ( ! class_exists( 'WPFactory\PNWC\Modal' ) ) {
 				return;
 			}
 			$plugin                    = \WPFactory\PNWC\Core::instance();
-			$micromodal_loading_method = get_option( 'ttt_pnwc_opt_micromodal_load_method', 'externally' );
+			$micromodal_loading_method = get_option( 'ttt_pnwc_opt_micromodal_load_method', 'locally' );
 			$micromodal_path           = false;
 			$js_ver                    = null;
 
@@ -89,12 +73,12 @@ if ( ! class_exists( 'WPFactory\PNWC\Modal' ) ) {
 				case 'externally_jsdelivr':
 					$micromodal_path = 'https://fastly.jsdelivr.net/npm/micromodal/dist/micromodal.min.js';
 					break;
-				case 'locally':
+				default:
 					$suffix          = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 					$plugin_url      = $plugin->get_plugin_url();
 					$plugin_dir      = $plugin->get_plugin_dir();
 					$js_file         = 'micromodal' . $suffix . '.js';
-					$js_ver          = date( "ymd-Gis", filemtime( $plugin_dir . 'assets/vendor/micromodal/' . $js_file ) );
+					$js_ver          = gmdate( "ymd-Gis", filemtime( $plugin_dir . 'assets/vendor/micromodal/' . $js_file ) );
 					$micromodal_path = $plugin_url . 'assets/vendor/micromodal/' . $js_file;
 					break;
 			}
