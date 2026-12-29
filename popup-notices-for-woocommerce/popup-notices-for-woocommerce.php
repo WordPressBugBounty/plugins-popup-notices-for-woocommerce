@@ -3,7 +3,7 @@
  * Plugin Name: Popups for WooCommerce: Add to Cart, Checkout & More
  * Plugin URI: https://wordpress.org/plugins/popup-notices-for-woocommerce
  * Description: Turn your WooCommerce Notices into Popups
- * Version: 1.5.9
+ * Version: 2.0.0
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * License: GNU General Public License v3.0
@@ -69,6 +69,9 @@ $ttt_pnwc_autoloader = new WPFactory\WPFactory_Autoloader\WPFactory_Autoloader()
 $ttt_pnwc_autoloader->add_namespace( 'WPFactory\PNWC', plugin_dir_path( __FILE__ ) . '/src/php' );
 do_action( 'pnwc_autoloader', $ttt_pnwc_autoloader ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- The Pro version registers its namespace through this hook, so renaming it would break it.
 $ttt_pnwc_autoloader->init();
+
+// New stores start with better defaults.
+register_activation_hook( __FILE__, array( '\WPFactory\PNWC\Install', 'on_activation' ) );
 
 // Starts plugin.
 $plugin = \WPFactory\PNWC\Core::instance();
